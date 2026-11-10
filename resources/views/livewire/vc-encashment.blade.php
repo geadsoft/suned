@@ -346,7 +346,7 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive table-card">
-                        <table class="table table-borderless table-sm  align-middle mb-0">
+                        <table class="table table-borderless table-sm align-middle mb-0">
                             <thead class="table-light text-muted">
                                 <tr>
                                     <th scope="col" style="width: 50px;">
@@ -356,10 +356,11 @@
                                         </div>
                                     </th>
                                     <th style="width: 60px; display:none;" scope="col">id</th>
-                                    <th style="width: 180px;" scope="col">Referencia</th>
-                                    <th style="width: 120px;" scope="col" class="text-end">Valor</th>
-                                    <th style="width: 120px;" scope="col" class="text-end">Descuento</th>
-                                    <th style="width: 120px;" scope="col" class="text-end">Cancelado</th>
+                                    <th style="width: 120px;" scope="col">Referencia</th>
+                                    <th scope="col">Descripcion</th>
+                                    <th style="width: 80px;" scope="col" class="text-right">Valor</th>
+                                    <th style="width: 80px;" scope="col" class="text-right">Descuento</th>
+                                    <th style="width: 80px;" scope="col" class="text-right">Cancelado</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -371,17 +372,18 @@
                                                 <input class="form-check-input" type="checkbox" id="chkpago" checked>
                                             </div>
                                         </th>
-                                        <td class="text-dark">{{$record->referencia}}</td>
-                                        <td class="text-end">
-                                            <input type="number" class="form-control product-price bg-white border-0 text-end" id="saldo" step="0.01" 
+                                        <td class="text-dark fs-12">{{$record->referencia}}</td>
+                                         <td class="fs-12">{{$record->glosa}}</td>
+                                        <td class="text-right">
+                                            <input type="number" class="form-control product-price bg-white border-0 fs-12" id="saldo" step="0.01" 
                                                 placeholder="0.00" value="{{number_format($record->saldo,2)}}" readonly/>
                                         </td>
-                                        <td class="text-end">
-                                            <input type="number" class="form-control product-price bg-light border-0 text-end" id="desc" step="0.01" 
+                                        <td class="text-right">
+                                            <input type="number" class="form-control product-price bg-light border-0 fs-12" id="desc" step="0.01" 
                                             placeholder="0.00" value="{{number_format($record->descuento,2)}}" />
                                         </td>
-                                        <td class="text-end">
-                                            <input type="number" class="form-control product-price bg-white border-0 text-end" id="saldo" step="0.01" 
+                                        <td class="text-right">
+                                            <input type="number" class="form-control product-price bg-white border-0 fs-12" id="saldo" step="0.01" 
                                                 placeholder="0.00" value="{{number_format($record->valor,2)}}" readonly/>
                                         </td>
                                     </tr>
