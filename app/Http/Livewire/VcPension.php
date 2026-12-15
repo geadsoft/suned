@@ -8,6 +8,7 @@ use App\Models\TmPeriodosLectivos;
 
 use Livewire\Component;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\DB;
 
 class VcPension extends Component
 {
@@ -145,6 +146,7 @@ class VcPension extends Component
     public function loadDetalle($dataDet){
 
         $tblData = [];
+        $detId = 0;
         $matricula = 0.00;
         $matricula2 = 0.00;
         $pension = 0.00;
@@ -155,6 +157,7 @@ class VcPension extends Component
         foreach ($dataDet as $general)
         {   
             if ($this->showEditModal==true){
+                $detId = $general->id;
                 $id = $general->nivel_id;
                 $nombre = $general->nivel->descripcion;
                 $matricula = $general->matricula;
@@ -169,7 +172,8 @@ class VcPension extends Component
                 $nombre = $general->descripcion;
             }
 
-            $arrayData = [
+            $arrayData = [ 
+                'pension_id' => $this->selectId,            
                 'nivel_id' => $id,
                 'descripcion' => $nombre,
                 'matricula' => $matricula,
@@ -178,6 +182,7 @@ class VcPension extends Component
                 'eplataforma'  => $eplataforma,
                 'iplataforma'  => $iplataforma,
                 'grado'  => $grado,
+                'id' => $detId,
             ];
 
             array_push($this->tblvalores,$arrayData);
@@ -204,22 +209,43 @@ class VcPension extends Component
     public function updateData(){
 
         $this ->validate([
-            'record.nombre' => 'required',
+            'record.descripcion' => 'required',
             'record.periodo_id' => 'required',
             'record.modalidad_id' => 'required',
-        ]);        
+        ]);    
+        
         
         if ($this->selectId){
+
             $record = TmPensionesCab::find($this->selectId);
             $record->update([
-                'nombre' => $this -> record['nombre'],
+                'nombre' => $this -> record['descripcion'],
                 'periodo_id' => $this -> record['periodo_id'],
                 'modalidad_id' => $this -> record['modalidad_id'],
             ]);
+
+            DB::transaction(function () {
+
+                foreach ($this->tblvalores as $item) {
+
+                    DB::table('tm_pensiones_dets')
+                        ->where('id', $item['id'])
+                        ->update([
+                            'matricula'   => $item['matricula'],
+                            'matricula2'  => $item['matricula2'],
+                            'pension'     => $item['pension'],
+                            'eplataforma' => $item['eplataforma'],
+                            'iplataforma' => $item['iplataforma'],
+                            'grado'       => $item['grado'],
+                        ]);
+
+                }
+
+            });
             
         }
       
-        $this->dispatchBrowserEvent('hide-form', ['message'=> 'added successfully!']);
+        $this->dispatchBrowserEvent('hide-form');
         
     }
 
